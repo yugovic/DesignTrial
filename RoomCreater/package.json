@@ -1,0 +1,17 @@
+{
+  "name": "room-creater",
+  "version": "1.0.0",
+  "description": "2D図面から3D部屋を生成するアプリケーション",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Cube Room - Three.js Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <canvas id="canvas"></canvas>
+        
+        <div id="controls">
+            <div class="room-controls">
+                <h3>部屋の設定</h3>
+                <div class="color-control">
+                    <label>壁の色:</label>
+                    <input type="color" id="wallColor" value="#ffffff">
+                </div>
+                <div class="color-control">
+                    <label>天井の色:</label>
+                    <input type="color" id="ceilingColor" value="#f5f5f5">
+                </div>
+            </div>
+            
+            <div class="cube-controls">
+                <h3>キューブの各面</h3>
+                
+                <div class="cube-face-upload">
+                    <label>前面:</label>
+                    <input type="file" id="frontFace" accept="image/*,video/*" data-face="front">
+                    <div class="face-filename" id="frontFileName"></div>
+                </div>
+                
+                <div class="cube-face-upload">
+                    <label>背面:</label>
+                    <input type="file" id="backFace" accept="image/*,video/*" data-face="back">
+                    <div class="face-filename" id="backFileName"></div>
+                </div>
+                
+                <div class="cube-face-upload">
+                    <label>左面:</label>
+                    <input type="file" id="leftFace" accept="image/*,video/*" data-face="left">
+                    <div class="face-filename" id="leftFileName"></div>
+                </div>
+                
+                <div class="cube-face-upload">
+                    <label>右面:</label>
+                    <input type="file" id="rightFace" accept="image/*,video/*" data-face="right">
+                    <div class="face-filename" id="rightFileName"></div>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3>操作方法</h3>
+                <p>W/A/S/D: 移動</p>
+                <p>画面クリック: 視点操作モード</p>
+                <p style="color: #ff6b6b;">キューブを長押し: 空間を変形</p>
+                <p style="font-size: 12px; opacity: 0.7;">※視点操作中は変形不可</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

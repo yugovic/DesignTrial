@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Creator - 2D図面から3D部屋生成</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="container">
+            <div class="editor-panel">
+                <h2>2D図面エディタ</h2>
+                <div class="controls">
+                    <button id="clearBtn">クリア</button>
+                    <button id="generate3DBtn">3D生成</button>
+                    <button id="toggleViewBtn" style="display:none;">一人称視点</button>
+                    <div class="grid-info">
+                        <span>グリッド: 1m単位</span>
+                        <span id="roomSize">部屋サイズ: 0m x 0m</span>
+                    </div>
+                </div>
+                <canvas id="editor2D"></canvas>
+                <div class="height-control">
+                    <label for="wallHeight">壁の高さ: <span id="heightValue">2.5</span>m</label>
+                    <input type="range" id="wallHeight" min="2.0" max="4.0" step="0.1" value="2.5">
+                </div>
+                <div class="instructions">
+                    <p>クリックで壁を配置・削除</p>
+                    <p>ドラッグで連続配置</p>
+                </div>
+            </div>
+            <div class="viewer-panel">
+                <h2>3Dビュー</h2>
+                <div id="viewer3D"></div>
+                <div class="view-controls" style="display:none;">
+                    <p>WASDキー: 移動</p>
+                    <p>マウス: 視点回転</p>
+                    <p>Shift: 走る</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>

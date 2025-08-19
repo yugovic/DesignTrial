@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Elevator Design - Three.js</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1a1a1a;
+            overflow: hidden;
+        }
+        
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .control-button {
+            padding: 10px 20px;
+            background-color: #444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .control-button:hover {
+            background-color: #666;
+        }
+        
+        .upload-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .upload-section label {
+            color: white;
+        }
+        
+        .upload-section input[type="file"] {
+            display: none;
+        }
+        
+        .upload-label {
+            padding: 10px 20px;
+            background-color: #2980b9;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .upload-label:hover {
+            background-color: #3498db;
+        }
+        
+        .info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <div class="info">
+        <h2>3D エレベーター</h2>
+        <p>マウスで回転・ズーム可能</p>
+    </div>
+    
+    <div class="controls">
+        <button class="control-button" id="openButton">開く</button>
+        <button class="control-button" id="closeButton">閉じる</button>
+        
+        <div class="upload-section">
+            <label for="leftDoorUpload" class="upload-label">左扉画像</label>
+            <input type="file" id="leftDoorUpload" accept="image/*">
+        </div>
+        
+        <div class="upload-section">
+            <label for="rightDoorUpload" class="upload-label">右扉画像</label>
+            <input type="file" id="rightDoorUpload" accept="image/*">
+        </div>
+        
+        <button class="control-button" id="resetButton">リセット</button>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="elevator-3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>インタラクティブ花火</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="controls">
+        <h2>花火の種類を選択</h2>
+        <div class="firework-types">
+            <button class="type-btn active" data-type="normal">通常花火</button>
+            <button class="type-btn" data-type="chrysanthemum">菊花火</button>
+            <button class="type-btn" data-type="willow">柳花火</button>
+            <button class="type-btn" data-type="heart">ハート花火</button>
+        </div>
+        <p class="instruction">画面をクリックして花火を打ち上げよう！</p>
+    </div>
+    
+    <canvas id="fireworksCanvas"></canvas>
+    
+    <script src="fireworks.js"></script>
+</body>
+</html>
